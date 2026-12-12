@@ -1,7 +1,10 @@
+#pragma once
+
 #include <string>
 #include <vector>
 #include <optional>
 namespace Samine{
+using optionalstring =  std::optional<std::string>;
 enum class TokenType {
     // Types
     TYPE_INT,
@@ -59,8 +62,8 @@ enum class TokenType {
     INT_LITERAL,
     FLOAT_LITERAL,
     STRING_LITERAL,
-    BOOL_LITERAL,
-
+    TRUE_LITERAL,
+    FALSE_LITERAL,
     // Parentheses
     LPAREN,             // (
     RPAREN,             // )
@@ -87,5 +90,7 @@ struct Token{
     TokenType type;
     int line;
     int column;
+
+    Token(TokenType tp, int ln, int cl, optionalstring val) : type(tp), line(ln), column(cl),Value(val) {}
 };
 }

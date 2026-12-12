@@ -6,6 +6,7 @@
 #include <sstream>
 #include <stdexcept>
 #include "../includes/Errors.hpp"
+#include "../includes/Lexer.hpp"
 std::string GetFileData(const std::string& filename) {
     if (!std::filesystem::exists(filename)){
         throw Samine::Error(("File Doesn't Exist/Or I can't find it!: " + filename));
@@ -29,4 +30,10 @@ int main(int argc, const char* argv[]) {
         return 1;
     }
     std::string src = GetFileData(argv[1]);
+    Samine::Lexer lexer;
+    std::vector<Samine::Token> tokens = lexer.Tokenize(src);
+    for (Samine::Token i: tokens){
+        int g = static_cast<int>(i.type);
+        std::cout << "Token in " << i.line << ' ' << i.column << ' '<<"Token Type:" << g << "Token value" << i.Value.value_or(" ") << '\n';
+    }
 }

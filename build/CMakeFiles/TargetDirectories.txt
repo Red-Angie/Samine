@@ -1,0 +1,3 @@
+/home/angie/MAINPROJECTS/Samine/build/CMakeFiles/SaC.dir
+/home/angie/MAINPROJECTS/Samine/build/CMakeFiles/edit_cache.dir
+/home/angie/MAINPROJECTS/Samine/build/CMakeFiles/rebuild_cache.dir
